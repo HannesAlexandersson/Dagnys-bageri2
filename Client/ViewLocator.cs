@@ -2,7 +2,7 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
-using dagnys_bageri2.ViewModels;
+using Client.ViewModels;
 
 namespace Client;
 
@@ -13,7 +13,6 @@ public class ViewLocator : IDataTemplate
     {
         if (data is null) return null;
 
-        // Skapa en view(sida)...
         var viewName = data.GetType().FullName!.Replace("ViewModel", "View", StringComparison.InvariantCulture);
         var view = Type.GetType(viewName);
 

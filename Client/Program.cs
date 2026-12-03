@@ -1,7 +1,7 @@
 ﻿using Avalonia;
 using System;
 
-namespace dagnys_bageri2;
+namespace Client;
 
 sealed class Program
 {

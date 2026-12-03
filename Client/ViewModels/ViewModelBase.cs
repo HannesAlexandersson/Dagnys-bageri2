@@ -1,7 +1,10 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace dagnys_bageri2.ViewModels;
+namespace Client.ViewModels;
 
-public abstract class ViewModelBase : ObservableObject
+public partial class ViewModelBase : ObservableObject
 {
+    [ObservableProperty]
+    public partial string PageTitle { get; set; } = "";
 }
+
