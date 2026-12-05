@@ -1,0 +1,70 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Design.PreviewWith>
+    <Border Padding="20">
+      <!-- Add Controls for Previewer Here -->
+
+      <StackPanel>
+        <Button Classes="danger" FontFamily="{DynamicResource IconFont}" Content="&#xe4a6;" />
+        <Button Classes="safe" FontFamily="{DynamicResource IconFont}" Content="&#xe4a6;" />
+      </StackPanel>
+
+
+    </Border>
+  </Design.PreviewWith>
+
+  <!-- Add Styles Here -->
+  <Style Selector="Button">
+    <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+    <Setter Property="Background" Value="{DynamicResource PrimaryBtnBgColor}" />
+    <Setter Property="Padding" Value="15 7" />
+    <Setter Property="CornerRadius" Value="25 5 25 5" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="FontFamily" Value="{DynamicResource HeaderText}" />
+  </Style>
+
+  <Style Selector="Button:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource PrimaryText}" />
+    <Setter Property="Foreground" Value="{DynamicResource PrimaryBtnBgColor}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBorderColor}" />
+  </Style>
+
+  <Style Selector="Button.danger">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Danger}" />
+    <Setter Property="Padding" Value="10 0 0 10" />
+  </Style>
+  <Style Selector="Button.safe">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Safe}" />
+    <Setter Property="Padding" Value="10 0 0 10" />
+  </Style>
+  <Style Selector="Button.warning">
+    <Setter Property="Foreground" Value="{DynamicResource WarningColor}" />
+    <Setter Property="Background" Value="{DynamicResource BackgroundColor}" />
+    <Setter Property="FontFamily" Value="{DynamicResource HeaderFont}"/>
+    <Setter Property="FontSize" Value="20"/>
+    <Setter Property="Padding" Value="20 15"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="BorderBrush" Value="{DynamicResource WarningColor}"/>
+    <Setter Property="BorderThickness" Value="3"/>
+    <Setter Property="CornerRadius" Value="50"/>
+
+  </Style>
+  <Style Selector="Button.danger:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource danger}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="Button.safe:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource safe}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+
+</Styles>
