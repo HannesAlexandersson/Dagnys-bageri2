@@ -3,10 +3,12 @@ namespace Core.Entities;
 public class Address : BaseEntity
 {
     public required string AddressLine { get; set; }
-    public int PostalCodeId { get; set; }
+
     public int AddressTypeId { get; set; }
     public AddressType AddressType { get; set; } = null!;
+
+    public int PostalCodeId { get; set; }
     public PostalCode PostalCode { get; set; } = null!;
-    public List<Customer> Customers { get; set; } = [];
-    public List<Supplier> Suppliers { get; set; } = [];
+
+    public Supplier Supplier { get; set; } = null!;
 }
