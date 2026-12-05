@@ -11,10 +11,18 @@
 
     <Application.Resources>
         <ResourceDictionary>
+            <FontFamily x:Key="IconFont"> <!--the font for the icons-->
+            avares://Client/Assets/Fonts/Phosphor/Phosphor.ttf#Phosphor
+            </FontFamily>
+            <FontFamily x:Key="HeaderFont">
+                avares://Client/Assets/Fonts/Bebas_Neue/BebasNeue-Regular.ttf#Bebas Neue
+            </FontFamily>
+            <FontFamily x:Key="TextFont">
+                avares://Client/Assets/Fonts/Advisor/AdvisorSSK.ttf#AdvisorSSK
+            </FontFamily>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="Assets/Resources/ColorsResources.axaml" /> <!-- colors must be read first or else the other resources wont find the colors-->
-                <ResourceInclude Source="Assets/Resources/AppResources.axaml" /> <!-- resources like fonts etc -->
-                <ResourceInclude Source="Assets/Resources/AppGradients.axaml" />
+                <ResourceInclude Source="Assets/Resources/AppResources.axaml" />
                 <ResourceInclude Source="avares://LoadingIndicators.Avalonia/LoadingIndicators.axaml" /> <!-- from external library -->
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>

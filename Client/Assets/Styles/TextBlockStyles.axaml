@@ -9,7 +9,7 @@
 
   <!-- Add Styles Here -->
   <Style Selector="TextBlock">
-    <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+    <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
   </Style>
 
   <Style Selector="TextBlock.pageTitle">
