@@ -1,15 +1,15 @@
 INSERT INTO
-    Cities (city)
+    cities (city)
 VALUES ('Göteborg'),
     ('Stockholm'),
     ('Umeå'),
     ('Borås'),
     ('Säffle'),
     ('Malmö'),
-    ('Östersund')
+    ('Östersund');
 
 INSERT INTO
-    Postalcodes (postalcode, city_id)
+    postalcodes (postalcode, city_id)
 VALUES ('41653', 1),
     ('11217', 2),
     ('90582', 3),
@@ -19,15 +19,15 @@ VALUES ('41653', 1),
     ('83190', 7);
 
 INSERT INTO
-    Addresstypes (addresstype)
+    addresstypes (addresstype)
 VALUES ('Billing'),
     ('Shipping'),
     ('Office');
 
 INSERT INTO
-    Addresses (
+    "Addresses" (
         addresstype_id,
-        addressline,
+        address_line,
         postalcode_id
     )
 VALUES (3, 'Munkebäcksgatan 23 H', 1),
@@ -39,7 +39,7 @@ VALUES (3, 'Munkebäcksgatan 23 H', 1),
     (3, 'Snöbägen1 ', 7);
 
 INSERT INTO
-    Contactpersons (name)
+    contactpersons (name)
 VALUES ('Rune Andersson'),
     ('Bengt Svensson'),
     ('Zlatan Ibrahimovic'),
@@ -49,7 +49,7 @@ VALUES ('Rune Andersson'),
     ('Rudolf Mjunsted');
 
 INSERT INTO
-    Suppliers (
+    suppliers (
         name,
         address_id,
         contactperson_id,
@@ -107,7 +107,7 @@ VALUES (
     );
 
 INSERT INTO
-    Supplies (
+    supplies (
         artickelnumber,
         name,
         price_per_kg,
@@ -188,7 +188,7 @@ VALUES (
     );
 
 INSERT INTO
-    Inventorys (supply_id, quantity_in_stock)
+    inventories (supply_id, quantity_in_stock)
 VALUES (13, 132),
     (10, 10),
     (2, 34),
@@ -204,13 +204,13 @@ VALUES (13, 132),
     (11, 3);
 
 INSERT INTO
-    Orders (orderdate, orderprice)
+    orders (orderdate, orderprice)
 VALUES ('2026-10-02', 7362.00),
     ('2026-06-02', 7274.00),
     ('2025-01-01', 672.20);
 
 INSERT INTO
-    Purchases (
+    purchases (
         supply_id,
         order_id,
         quantity,

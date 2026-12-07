@@ -16,14 +16,16 @@ public static class ServiceCollectionExtensions
         collection.AddSingleton<MainWindowViewModel>();
         collection.AddSingleton<PageViewFactory>();
         collection.AddTransient<HomeViewModel>();
-      
+        collection.AddTransient<SupplierViewModel>();
+        collection.AddTransient<SupplyViewModel>();
+
         collection.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
         collection.AddSingleton<Func<PageViewsEnum, ViewModelBase>>(c => name => name switch
         {
             PageViewsEnum.Home => c.GetRequiredService<HomeViewModel>(),
-            /*  PageViewsEnum.Products => c.GetRequiredService<ProductsViewModel>(),
-             PageViewsEnum.Customers => c.GetRequiredService<CustomersViewModel>(), */
+            PageViewsEnum.Supplier => c.GetRequiredService<SupplierViewModel>(),
+            PageViewsEnum.Supply => c.GetRequiredService<SupplyViewModel>(),
             _ => throw new InvalidOperationException()
         });
     }
