@@ -11,5 +11,6 @@ public class Supplier : BaseEntity
     public required string Email { get; set; }
     public int AddressId { get; set; }
     public Address Address { get; set; } = null!;
+    public List<Supply> Supplies { get; set; } = [];
 
 }

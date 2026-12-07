@@ -10,7 +10,7 @@ public class QueryGenerator<T> where T : BaseEntity
     {
         if (specification.Predicate is not null)
         {
-            predicate = predicate.Where(specification.Predicate); // c => c.Name.Contains('t-shirt')
+            predicate = predicate.Where(specification.Predicate); // c => c.Name.Contains(searchstring')
         }
 
         if (specification.OrderByAscending is not null)

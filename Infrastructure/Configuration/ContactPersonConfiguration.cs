@@ -8,6 +8,15 @@ public class ContactPersonConfiguration : IEntityTypeConfiguration<ContactPerson
 {
     public void Configure(EntityTypeBuilder<ContactPerson> builder)
     {
-        throw new NotImplementedException();
+        builder.ToTable("contactpersons");
+
+        builder.Property(cp => cp.Id)
+            .HasColumnName("id");
+
+        builder.Property(cp => cp.Name)
+            .HasColumnName("name")
+            .HasMaxLength(150)
+            .IsUnicode(false)
+            .IsRequired();
     }
 }

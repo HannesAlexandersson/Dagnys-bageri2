@@ -8,6 +8,19 @@ public class CityConfiguration : IEntityTypeConfiguration<City>
 {
     public void Configure(EntityTypeBuilder<City> builder)
     {
-        throw new NotImplementedException();
+        builder.ToTable("cities");
+
+        builder.Property(c => c.Id)
+            .HasColumnName("id");
+
+        builder.Property(c => c.Name)
+       .HasColumnName("city")
+       .HasMaxLength(50)
+        .IsUnicode(false)
+       .IsRequired();
+
+        builder.HasIndex(c => c.Name).IsUnique();
+
+
     }
 }

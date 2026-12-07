@@ -8,6 +8,19 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
 {
     public void Configure(EntityTypeBuilder<Order> builder)
     {
-        throw new NotImplementedException();
+        builder.ToTable("orders");
+
+        builder.Property(o => o.Id)
+            .HasColumnName("id");
+
+        builder.Property(o => o.OrderDate)
+            .HasColumnName("orderdate")
+            .HasColumnType("date")
+            .IsRequired();
+
+        builder.Property(o => o.Orderprice)
+            .HasColumnName("orderprice")
+            .HasPrecision(12, 2)
+            .IsRequired();
     }
 }

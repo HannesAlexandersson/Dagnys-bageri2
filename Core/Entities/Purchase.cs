@@ -1,6 +1,6 @@
 namespace Core.Entities;
 
-public class Purchase
+public class Purchase : BaseEntity
 {
     public int SupplyId { get; set; }
     public Supply Supply { get; set; } = null!;
