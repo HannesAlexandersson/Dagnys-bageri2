@@ -39,7 +39,7 @@ public partial class App : Application
         collection.AddDbContext<DagnysDbContext>(options =>
         {
             options.UseNpgsql(connectionString);
-            options.LogTo(Console.WriteLine, LogLevel.Information);
+            //options.LogTo(Console.WriteLine, LogLevel.Information);
         });
 
         var serviceProvider = collection.BuildServiceProvider();
@@ -57,17 +57,6 @@ public partial class App : Application
         {
             Console.WriteLine($"Database connection failed: {ex.Message}");
         }
-        // run this when I have mockdata to seed the db TODO: Remove when going into production
-        /*   try
-          {
-              context.Database.Migrate();
-              SeedData.AddData(context);
-          }
-          catch (Exception ex)
-          {
-              Console.WriteLine(ex.Message);
-              throw;
-          } */
 
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)

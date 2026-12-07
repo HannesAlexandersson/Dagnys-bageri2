@@ -8,7 +8,7 @@
   <SolidColorBrush x:Key="ForegroundColor" Color="{DynamicResource PrimaryForegroundColor}" />
   <SolidColorBrush x:Key="BackgroundColor" Color="{DynamicResource PrimaryBackgroundColor}" />
   <SolidColorBrush x:Key="SecondaryTextColor" Color="{DynamicResource SecondaryForegroundColor}" />
-  <SolidColorBrush x:Key="SecondaryBackgroundColor" Color="{DynamicResource SecondaryBackgroundColor}" />
+  <SolidColorBrush x:Key="SecondaryBgColor" Color="{DynamicResource SecondaryBackgroundColor}" />
   <SolidColorBrush x:Key="BtnBackgroundColor" Color="{DynamicResource BtnBgClr}" />
   <SolidColorBrush x:Key="BorderClr" Color="{DynamicResource BorderColor}" />
   <SolidColorBrush x:Key="Danger" Color="{DynamicResource DangerColor}" />

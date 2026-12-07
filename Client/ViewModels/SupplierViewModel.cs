@@ -36,7 +36,7 @@ public partial class SupplierViewModel : ViewModelBase
     {
         _mainWindowViewModel = mainWindowViewModel;
         _repo = repo;
-        PageTitle = "Våra produkter";
+        PageTitle = "Leverantörer";
         Init();
     }
 
