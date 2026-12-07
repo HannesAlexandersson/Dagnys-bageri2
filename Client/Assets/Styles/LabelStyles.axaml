@@ -15,7 +15,7 @@
   <Style Selector="Label">
     <Setter Property="FontSize" Value="20"/>
     <Setter Property="FontFamily" Value="{DynamicResource TextFont}" />
-    <Setter Property="Foreground" Value="{DynamicResource Foregroundcolor}" />
+    <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
   </Style>
 
   <Style Selector="Label.form">
