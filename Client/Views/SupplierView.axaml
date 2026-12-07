@@ -12,7 +12,7 @@
   <StackPanel>
     <TextBlock Classes="pageTitle" Text="{Binding PageTitle}"/>
     <TextBox Text="{Binding SearchValue}"
-             PlaceholderText="Sök efter råvara"
+             PlaceholderText="Sök efter leverantör"
              HorizontalAlignment="Left"
              Width="600"
              Padding="10"
