@@ -40,7 +40,7 @@
                         <Button Command="{Binding GoToSuppliersCommand}" >
                             <StackPanel Orientation="Horizontal" Spacing="10">
                                 <Label Padding="0 6" FontFamily="{DynamicResource IconFont}" Content="&#xE760;" />
-                                <Label Content="Leverantörer" />
+                                <Label Content="Leverantörer"  />
                             </StackPanel>
                         </Button>
                     </StackPanel>

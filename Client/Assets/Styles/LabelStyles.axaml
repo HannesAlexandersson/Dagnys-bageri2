@@ -18,6 +18,10 @@
     <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
   </Style>
 
+  <Style Selector="Button:pointerover Label">
+    <Setter Property="Foreground" Value="{DynamicResource BtnBackgroundColor}" />
+  </Style>
+
   <Style Selector="Label.form">
     <Setter Property="FontSize" Value="15"/>
     <Setter Property="Padding" Value="0 5" />

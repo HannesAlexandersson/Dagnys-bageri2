@@ -5,8 +5,11 @@
       <!-- Add Controls for Previewer Here -->
 
       <StackPanel>
-        <Button Classes="Danger" FontFamily="{DynamicResource IconFont}" Content="&#xe4a6;" />
-        <Button Classes="Confirm" FontFamily="{DynamicResource IconFont}" Content="&#xe4a6;" />
+        <Button Classes="danger" FontFamily="{DynamicResource IconFont}" Content="&#xe4a6;" />
+        <Button Classes="safe" FontFamily="{DynamicResource IconFont}" Content="&#xe4a6;" />
+        <Button FontFamily="{DynamicResource TextFont}" Content="Button" />
+        <Button Classes="test" FontFamily="{DynamicResource TextFont}" Content="Button" />
+
       </StackPanel>
 
 
@@ -24,6 +27,14 @@
   </Style>
 
   <Style Selector="Button:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource ForegroundColor}" />
+    <Setter Property="Foreground" Value="{DynamicResource BtnBackgroundColor}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderClr}" />
+  </Style>
+
+  <Style Selector="Button.test">
     <Setter Property="Background" Value="{DynamicResource ForegroundColor}" />
     <Setter Property="Foreground" Value="{DynamicResource BtnBackgroundColor}" />
     <Setter Property="FontWeight" Value="SemiBold" />
