@@ -1,5 +1,6 @@
 using System;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Threading.Tasks;
 using Client.DTOs;
 using Client.Enums;
@@ -16,8 +17,16 @@ public partial class AddNewSupplierViewModel : ViewModelBase
 
 
     private readonly IGenericRepository<Supplier>? _repo;
+
+    private readonly IGenericRepository<AddressType>? _addressTypeRepo;
+    private readonly IGenericRepository<PostalCode>? _postalCodeRepo;
+    private readonly IGenericRepository<City>? _cityRepo;
+    private readonly IGenericRepository<ContactPerson>? _contactPersonRepo;
     private readonly MainWindowViewModel? _mainWindowViewModel;
     private string _supplierId = string.Empty;
+
+    [ObservableProperty]
+    public partial string ValidationMessage { get; set; } = string.Empty;
 
     [ObservableProperty]
     public partial bool ShowDialog { get; set; }
@@ -41,11 +50,20 @@ public partial class AddNewSupplierViewModel : ViewModelBase
         PageTitle = "Lägg till leverantör";
     }
 
-    public AddNewSupplierViewModel(IGenericRepository<Supplier> repo, MainWindowViewModel mainWindowViewModel)
+    public AddNewSupplierViewModel(IGenericRepository<Supplier> repo,
+    IGenericRepository<AddressType> addressTypeRepo,
+    IGenericRepository<PostalCode> postalCodeRepo,
+    IGenericRepository<City> cityRepo,
+    IGenericRepository<ContactPerson> contactPersonRepo,
+    MainWindowViewModel mainWindowViewModel)
     {
         PageTitle = "Lägg till leverantör";
         _mainWindowViewModel = mainWindowViewModel;
         _repo = repo;
+        _addressTypeRepo = addressTypeRepo;
+        _postalCodeRepo = postalCodeRepo;
+        _cityRepo = cityRepo;
+        _contactPersonRepo = contactPersonRepo;
     }
 
 
@@ -68,8 +86,123 @@ public partial class AddNewSupplierViewModel : ViewModelBase
     [RelayCommand]
     private async Task Confirm()
     {
-        ShowDialog = false;
-        _mainWindowViewModel!.IsBusy = false;
+        ValidationMessage = string.Empty;
+
+        if (string.IsNullOrWhiteSpace(Name) ||
+            string.IsNullOrWhiteSpace(Phone) ||
+            string.IsNullOrWhiteSpace(Email))
+        {
+            ValidationMessage = "Fyll i namn, telefon och email.";
+            ShowDialog = false;
+            _mainWindowViewModel!.IsBusy = false;
+            return;
+        }
+        if (string.IsNullOrWhiteSpace(Address.AddressLine) ||
+            string.IsNullOrWhiteSpace(Address.PostalCode) ||
+            string.IsNullOrWhiteSpace(Address.City))
+        {
+            ValidationMessage = "Fyll i samtliga adressuppgifter.";
+            ShowDialog = false;
+            _mainWindowViewModel!.IsBusy = false;
+            return;
+        }
+        try
+        {
+            // map the swedish enums to the english counterpart from the db
+            var addressTypeName = Address.AddressType switch
+            {
+                AddressTypeEnum.Faktura => "Billing",
+                AddressTypeEnum.Kontors => "Office",
+                AddressTypeEnum.Leverans => "Shipping",
+                _ => throw new ArgumentOutOfRangeException()
+            };
+            // find the selected address type
+            var addressTypes = await _addressTypeRepo!.ListAllAsync();
+            var addressType = addressTypes.FirstOrDefault(a =>
+                a.Type == addressTypeName);
+            if (addressType is null)
+            {
+                ValidationMessage = "Kunde inte hitta den valda adresstypen i databasen.";
+                ShowDialog = false;
+                return;
+            }
+            // check if city exists, else create it!
+            var cities = await _cityRepo!.ListAllAsync();
+            var city = cities.FirstOrDefault(c =>
+                c.Name.ToLower().Equals(Address.City.ToLower().Trim(), StringComparison.OrdinalIgnoreCase));
+
+            if (city is null)
+            {
+                city = new City
+                {
+                    Name = Address.City.Trim()
+                };
+                _cityRepo.Add(city);
+            }
+            // check if postalcode exists and if not create a row with the new
+            var postalCodes = await _postalCodeRepo!.ListAllAsync();
+            var postalCode = postalCodes.FirstOrDefault(p =>
+                p.Code == Address.PostalCode.Trim());
+            if (postalCode is null)
+            {
+                postalCode = new PostalCode
+                {
+                    Code = Address.PostalCode.Trim(),
+                    City = city
+                };
+                _postalCodeRepo.Add(postalCode);
+            }
+
+            ContactPerson? contactPerson = null;
+            if (!string.IsNullOrWhiteSpace(ContactPerson))
+            {
+                contactPerson = new ContactPerson
+                {
+                    Name = ContactPerson.Trim()
+                };
+
+                _contactPersonRepo!.Add(contactPerson);
+            }
+
+            var address = new Address
+            {
+                AddressLine = Address.AddressLine.Trim(),
+                AddressType = addressType,
+                PostalCode = postalCode
+            };
+
+            var newSupplier = new Supplier
+            {
+                Name = Name.Trim(),
+                Phone = Phone.Trim(),
+                Email = Email.Trim(),
+                ContactPerson = contactPerson,
+                Address = address
+            };
+            _repo!.Add(newSupplier);
+            var saved = await _repo.SaveAllAsync();
+            if (saved)
+            {
+                ShowDialog = false;
+                _mainWindowViewModel!.GoToSuppliersCommand.Execute(null);
+            }
+            else
+            {
+                ValidationMessage = "Leverantören kunde inte sparas.";
+                ShowDialog = false;
+            }
+        }
+        catch (Exception ex)
+        {
+            ValidationMessage = "Ett fel uppstod när leverantören skulle sparas.";
+            ShowDialog = false;
+
+            Console.WriteLine(ex);
+        }
+        finally
+        {
+            _mainWindowViewModel!.IsBusy = false;
+        }
     }
 
     [RelayCommand]

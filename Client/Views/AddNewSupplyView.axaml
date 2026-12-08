@@ -132,7 +132,7 @@
                       HorizontalAlignment="Center">
 
             <Button Classes="Warning"
-                    Content="Abort"
+                    Content="Avbryt"
                     Command="{Binding AbortCommand}" />
 
             <Button Classes="Warning"

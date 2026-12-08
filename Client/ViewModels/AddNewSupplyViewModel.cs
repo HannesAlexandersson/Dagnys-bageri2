@@ -104,6 +104,7 @@ public partial class AddNewSupplyViewModel : ViewModelBase
             ValidationMessage = string.Empty;
             ShowDialog = false;
             _mainWindowViewModel!.IsBusy = false;
+            _mainWindowViewModel!.GoToSuppliesCommand.Execute(null); // return to supplies view
         }
     }
 

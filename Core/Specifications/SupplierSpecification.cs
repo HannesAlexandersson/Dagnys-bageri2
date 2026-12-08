@@ -11,6 +11,8 @@ public class SupplierSpecification : BaseSpecification<Supplier>
     {
         AddOrderByAscending(c => c.Name);
         AddInclude(s => s.ContactPerson!);
-        AddInclude(s => s.Address!); // since I dont have teh collection of addresses as the runstore proejcts I dont need the nesteled structure here. My suppliers only have 1 address each!
+        AddInclude(s => s.Address!);
+        AddInclude(s => s.Address!.PostalCode!);
+        AddInclude(s => s.Address!.PostalCode!.City!);
     }
 }

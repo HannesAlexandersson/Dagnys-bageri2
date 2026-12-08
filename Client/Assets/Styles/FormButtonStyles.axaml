@@ -13,22 +13,22 @@
 
     <Style Selector="Button.form">
         <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}" />
-        <Setter Property="Background" Value="{DynamicResource BackgroundColor}" />
+        <Setter Property="Background" Value="{DynamicResource BtnBackgroundColor}" />
         <Setter Property="FontSize" Value="15"/>
         <Setter Property="Padding" Value="30 10"/>
         <Setter Property="HorizontalAlignment" Value="Stretch"/>
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="MinWidth" Value="100" />
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBorderColor}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderClr}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="50" />
     </Style>
 
     <Style Selector="Button.form:pointerover /template/ ContentPresenter">
         <Setter Property="Background" Value="{DynamicResource ForegroundColor}"/>
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryBorderColor}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource BackgroundColor}" />
+        <Setter Property="Foreground" Value="{DynamicResource BorderClr}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BtnBackgroundColor}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="FontWeight" Value="SemiBold"/>
     </Style>
