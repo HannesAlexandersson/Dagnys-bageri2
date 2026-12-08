@@ -2,6 +2,9 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <!-- Add Resources Here -->
 
+  <Color x:Key="White-100" >#FFF</Color>
+  <Color x:Key="White-500" >#FFF0EFEF</Color>
+  <Color x:Key="Black-100" >#000</Color>
   <Color x:Key="PrimaryForegroundColor" >#eae8e8</Color>
   <Color x:Key="PrimaryBackgroundColor" >#2B0841</Color>
   <Color x:Key="SecondaryForegroundColor">#2B0841</Color>

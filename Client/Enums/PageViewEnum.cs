@@ -7,5 +7,6 @@ public enum PageViewsEnum
     AddSupply,
     EditSupply,
     Supplier,
+    AddSupplier,
     EditSupplier
 }

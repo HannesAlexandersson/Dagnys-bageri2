@@ -1,8 +1,179 @@
+
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="Client.Views.AddNewSupplierView">
-  Welcome to Avalonia!
+             xmlns:vm="using:Client.ViewModels"
+             mc:Ignorable="d"
+             d:DesignWidth="800"
+             d:DesignHeight="650"
+             x:Class="Client.Views.AddNewSupplierView"
+             x:DataType="vm:AddNewSupplierViewModel">
+
+  <Design.DataContext>
+    <vm:AddNewSupplierViewModel />
+  </Design.DataContext>
+
+  <Grid>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Auto">
+
+      <StackPanel Background="{DynamicResource PrimaryBgGradient}">
+        <TextBlock Classes="pageTitle"
+                   Text="{Binding PageTitle}"
+                   Margin="0 15 0 0" />
+        <Border HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                BorderBrush="{DynamicResource White-100}"
+                BorderThickness="0"
+                Padding="10 30">
+          <StackPanel>
+
+            <Grid RowSpacing="10"
+                  ColumnSpacing="10"
+                  RowDefinitions="auto, auto, auto, auto, auto"
+                  ColumnDefinitions="200, 300">
+              <Label Classes="form"
+                     Grid.Column="0"
+                     Grid.Row="0"
+                     HorizontalAlignment="Right"
+                     Content="Namn" />
+              <TextBox Classes="form"
+                       Grid.Column="1"
+                       Grid.Row="0"
+                       HorizontalAlignment="Left"
+                       Text="{Binding Name}" />
+              <Label Classes="form"
+                     Grid.Column="0"
+                     Grid.Row="1"
+                     HorizontalAlignment="Right"
+                     Content="Kontakt person" />
+              <TextBox Classes="form"
+                       Grid.Column="1"
+                       Grid.Row="1"
+                       HorizontalAlignment="Left"
+                       Text="{Binding ContactPerson}" />
+              <Label Classes="form"
+                     Grid.Column="0"
+                     Grid.Row="2"
+                     HorizontalAlignment="Right"
+                     Content="Telefon" />
+              <TextBox Classes="form"
+                       Grid.Column="1"
+                       Grid.Row="2"
+                       HorizontalAlignment="Left"
+                       Text="{Binding Phone}" />
+              <Label Classes="form"
+                     Grid.Column="0"
+                     Grid.Row="3"
+                     HorizontalAlignment="Right"
+                     Content="Email" />
+              <TextBox Classes="form"
+                       Grid.Column="1"
+                       Grid.Row="3"
+                       HorizontalAlignment="Left"
+                       Text="{Binding Email}" />
+
+
+              <Label Classes="form"
+                     Grid.Column="0"
+                     Grid.Row="4"
+                     HorizontalAlignment="Right"
+                     Content="Address" />
+              <StackPanel Grid.Column="1"
+                          Grid.Row="4"
+                          Spacing="10">
+                <TextBox Classes="form"
+                         Width="300"
+                         PlaceholderText="Gata"
+                         Text="{Binding Address.AddressLine}" />
+
+                <TextBox Classes="form"
+                         Width="300"
+                         PlaceholderText="Postkod"
+                         Text="{Binding Address.PostalCode}" />
+                <TextBox Classes="form"
+                         Width="300"
+                         PlaceholderText="Ort"
+                         Text="{Binding Address.City}" />
+                <Label Classes="form"
+                       Content="Addresstyp" />
+                <ComboBox Width="300"
+                          ItemsSource="{Binding AddressTypeEnums}"
+                          SelectedItem="{Binding Address.AddressType}" />
+
+              </StackPanel>
+            </Grid>
+
+            <StackPanel Orientation="Horizontal"
+                        Spacing="20"
+                        HorizontalAlignment="Center"
+                        Margin="0 30 0 0">
+
+              <Button Classes="form"
+                      Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToSuppliersCommand}">
+
+                <StackPanel Orientation="Horizontal">
+                  <Label FontFamily="{DynamicResource IconFont}"
+                         Content="&#xe08a;"
+                         VerticalAlignment="Center" />
+                  <Label Content="Exit"
+                         VerticalAlignment="Center" />
+                </StackPanel>
+              </Button>
+
+              <Button Classes="form"
+                      Command="{Binding ShowPopUpCommand}">
+                <StackPanel Orientation="Horizontal">
+                  <Label FontFamily="{DynamicResource IconFont}"
+                         Content="&#xe248;"
+                         VerticalAlignment="Center" />
+
+                  <Label Content="Save"
+                         VerticalAlignment="Center" />
+                </StackPanel>
+              </Button>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+
+    <Popup IsOpen="{Binding ShowDialog}"
+           Placement="Center">
+
+      <Border Padding="30"
+              Background="{DynamicResource WarningPopUpGradient}"
+              BorderBrush="{DynamicResource White-500}"
+              BorderThickness="2"
+              CornerRadius="30">
+
+        <StackPanel>
+
+          <StackPanel Spacing="20">
+            <TextBlock Padding="20"
+                       Text="Are you sure you want to add this supplier?"
+                       Foreground="{DynamicResource danger}"
+                       FontSize="30" />
+          </StackPanel>
+
+          <StackPanel Spacing="20"
+                      Orientation="Horizontal"
+                      HorizontalAlignment="Center">
+
+            <Button Classes="Warning"
+                    Content="Abort"
+                    Command="{Binding AbortCommand}" />
+
+            <Button Classes="Warning"
+                    Content="OK"
+                    Command="{Binding ConfirmCommand}" />
+
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Popup>
+  </Grid>
 </UserControl>
