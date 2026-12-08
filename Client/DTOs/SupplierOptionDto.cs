@@ -1,0 +1,7 @@
+namespace Client.DTOs;
+
+public class SupplierOptionDto
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+}

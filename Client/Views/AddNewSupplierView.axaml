@@ -4,9 +4,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:Client.ViewModels"
-             mc:Ignorable="d"
-             d:DesignWidth="800"
-             d:DesignHeight="650"
+             mc:Ignorable="d" d:DesignWidth="1920" d:DesignHeight="1080"
              x:Class="Client.Views.AddNewSupplierView"
              x:DataType="vm:AddNewSupplierViewModel">
 
@@ -154,7 +152,7 @@
 
           <StackPanel Spacing="20">
             <TextBlock Padding="20"
-                       Text="Are you sure you want to add this supplier?"
+                       Text="Är du helt säker på att du vill lägga till leverantören?"
                        Foreground="{DynamicResource danger}"
                        FontSize="30" />
           </StackPanel>

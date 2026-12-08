@@ -1,0 +1,148 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1920" d:DesignHeight="1080"
+             x:Class="Client.Views.AddNewSupplyView"
+             x:DataType="vm:AddNewSupplyViewModel">
+
+  <Design.DataContext>
+    <vm:AddNewSupplyViewModel />
+  </Design.DataContext>
+
+
+  <Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Auto">
+
+      <StackPanel Background="{DynamicResource PrimaryBgGradient}">
+
+        <TextBlock Classes="pageTitle"
+                   Text="{Binding PageTitle}"
+                   Margin="0 15 0 0" />
+
+        <Border HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Padding="10 30">
+          <StackPanel Spacing="15">
+            <Grid RowSpacing="10"
+                  ColumnSpacing="10"
+                  RowDefinitions="Auto, Auto, Auto, Auto"
+                  ColumnDefinitions="200, 300">
+
+
+              <Label Classes="form"
+                     Grid.Column="0"
+                     Grid.Row="0"
+                     HorizontalAlignment="Right"
+                     Content="Artikelnummer" />
+              <TextBox Classes="form"
+                       Grid.Column="1"
+                       Grid.Row="0"
+                       Text="{Binding Supply.ArticleNumber}" />
+              <Label Classes="form"
+                     Grid.Column="0"
+                     Grid.Row="1"
+                     HorizontalAlignment="Right"
+                     Content="Namn" />
+              <TextBox Classes="form"
+                       Grid.Column="1"
+                       Grid.Row="1"
+                       Text="{Binding Supply.Name}" />
+              <Label Classes="form"
+                     Grid.Column="0"
+                     Grid.Row="2"
+                     HorizontalAlignment="Right"
+                     Content="Pris per kg" />
+
+              <TextBox Classes="form"
+                       Grid.Column="1"
+                       Grid.Row="2"
+                       Text="{Binding Supply.PricePerKg}" />
+
+
+              <Label Classes="form"
+                     Grid.Column="0"
+                     Grid.Row="3"
+                     HorizontalAlignment="Right"
+                     Content="Leverantör" />
+
+              <StackPanel Grid.Column="1"
+                          Grid.Row="3"
+                          Spacing="5">
+
+                <ComboBox ItemsSource="{Binding Suppliers}"
+                          SelectedValue="{Binding Supply.SupplierId}"
+                          SelectedValueBinding="{Binding Id}"
+                          DisplayMemberBinding="{Binding Name}" />
+
+                <TextBlock Text="Hittar du inte leverantören? Kanske har du glömt att lägga till leverantören först?"
+                           TextWrapping="Wrap"
+                           FontSize="12"
+                           Opacity="0.7" />
+              </StackPanel>
+            </Grid>
+            <TextBlock Text="{Binding ValidationMessage}"
+                       Foreground="Red"
+                       TextWrapping="Wrap"
+                       HorizontalAlignment="Center"
+                       Margin="0 10" />
+            <StackPanel Orientation="Horizontal"
+                        Spacing="20"
+                        HorizontalAlignment="Center"
+                        Margin="0 30 0 0">
+
+              <Button Classes="form"
+                      Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToSuppliesCommand}">
+                <Label Content="Exit" />
+              </Button>
+
+              <Button Classes="form"
+                      Command="{Binding ShowPopUpCommand}">
+                <Label Content="Save" />
+              </Button>
+
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <Popup IsOpen="{Binding ShowDialog}"
+           Placement="Center">
+
+      <Border Padding="30"
+              Background="{DynamicResource WarningPopUpGradient}"
+              BorderBrush="{DynamicResource White-500}"
+              BorderThickness="2"
+              CornerRadius="30">
+
+        <StackPanel>
+
+          <StackPanel Spacing="20">
+            <TextBlock Padding="20"
+                       Text="Är du säker på att du vill lägga till råvaran?"
+                       Foreground="{DynamicResource danger}"
+                       FontSize="30" />
+          </StackPanel>
+
+          <StackPanel Spacing="20"
+                      Orientation="Horizontal"
+                      HorizontalAlignment="Center">
+
+            <Button Classes="Warning"
+                    Content="Abort"
+                    Command="{Binding AbortCommand}" />
+
+            <Button Classes="Warning"
+                    Content="OK"
+                    Command="{Binding ConfirmCommand}" />
+
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Popup>
+  </Grid>
+
+</UserControl>

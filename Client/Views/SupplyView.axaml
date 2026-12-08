@@ -12,18 +12,27 @@
   </Design.DataContext>
   <StackPanel>
     <TextBlock Classes="pageTitle" Text="{Binding PageTitle}" Padding="0 15 0 0" />
-    <TextBox Text="{Binding SearchValue}"
-             PlaceholderText="Sök efter råvara"
-             HorizontalAlignment="Left"
-             Width="600"
-             Padding="10"
-             Margin="15 0 0 0"
-             FontSize="20"
-             FontWeight="SemiBold">
-      <TextBox.KeyBindings>
-        <KeyBinding Command="{Binding SearchCommand}" Gesture="Enter" />
-      </TextBox.KeyBindings>
-    </TextBox>
+    <StackPanel Orientation="Horizontal" Spacing="40">
+      <TextBox Text="{Binding SearchValue}"
+               PlaceholderText="Sök efter råvara"
+               HorizontalAlignment="Left"
+               Width="600"
+               Padding="10"
+               Margin="15 0 0 0"
+               FontSize="20"
+               FontWeight="SemiBold">
+        <TextBox.KeyBindings>
+          <KeyBinding Command="{Binding SearchCommand}" Gesture="Enter" />
+        </TextBox.KeyBindings>
+      </TextBox>
+
+      <Button Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToAddSupplyCommand}" >
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <Label Padding="0 6" FontFamily="{DynamicResource IconFont}" Content="&#xE3D6;" />
+          <Label Content="Lägg till ny" />
+        </StackPanel>
+      </Button>
+    </StackPanel>
 
     <Border BorderBrush="White" BorderThickness="0 0 0 1" Padding="0 50 0 5">
       <!-- Rubriker -->
