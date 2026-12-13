@@ -216,15 +216,10 @@ public partial class AddNewSupplierViewModel : ViewModelBase
     [RelayCommand]
     private async Task Edit(int id)
     {
-        var supplier = await _repo!.FindByIdAsync(id);
-        if (supplier is not null)
-        {
-            Console.WriteLine(supplier.Name);
-        }
-        else
-        {
-            Console.WriteLine("Hittade inget!!!");
-        }
+
+        ValidationMessage = "Edit funktionen är inte implementerad ännu!";
+        ShowDialog = true;
+
     }
 
     [RelayCommand]

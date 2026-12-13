@@ -27,7 +27,8 @@ public partial class SupplierViewModel : ViewModelBase
     public partial string SearchValue { get; set; } = string.Empty;
     [ObservableProperty]
     public partial ObservableCollection<SupplierListDto> Suppliers { get; set; } = [];
-
+    [ObservableProperty]
+    public partial string PopUpMessage { get; set; } = string.Empty;
     public SupplierViewModel()
     {
         PageTitle = "Leverantörer";
@@ -44,7 +45,7 @@ public partial class SupplierViewModel : ViewModelBase
     private async Task Search()
     {
         Console.WriteLine(SearchValue);
-        await LoadProducts();
+        await LoadSuppliers();
     }
 
     [RelayCommand]
@@ -54,6 +55,7 @@ public partial class SupplierViewModel : ViewModelBase
         {
             _supplierId = id;
             _mainWindowViewModel!.IsBusy = true;
+            PopUpMessage = "Är du säker på att du vill ta bort leverantörern?";
             ShowDialog = true;
         }
         catch (Exception ex)
@@ -78,25 +80,20 @@ public partial class SupplierViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private async Task Edit(int id)
+    private void Edit(int id)
     {
-        var supplier = await _repo!.FindByIdAsync(id);
-        if (supplier is not null)
-        {
-            Console.WriteLine(supplier.Name);
-        }
-        else
-        {
-            Console.WriteLine("Hittade inget!!!");
-        }
+        ShowDialog = true;
+        _mainWindowViewModel!.IsBusy = true;
+        PopUpMessage = "Edit funktionalitteten är inte implementerad ännu!";
+        _mainWindowViewModel!.GoToEditSupplierCommand.Execute(id);
     }
 
     private async void Init()
     {
-        await LoadProducts();
+        await LoadSuppliers();
     }
 
-    private async Task LoadProducts()
+    private async Task LoadSuppliers()
     {
         try
         {

@@ -401,7 +401,7 @@ namespace Infrastructure.Migrations
                     b.HasOne("Core.Entities.ContactPerson", "ContactPerson")
                         .WithMany("Suppliers")
                         .HasForeignKey("ContactPersonId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Address");
 

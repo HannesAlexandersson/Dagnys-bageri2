@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Client.Factories;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -32,4 +33,17 @@ public partial class MainWindowViewModel : ViewModelBase
     private void GoToAddSupplier() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.AddSupplier);
     [RelayCommand]
     private void GoToAddSupply() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.AddSupply);
+    [RelayCommand]
+    private async Task GoToEditSupplier(int supplierId)
+    {
+        CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.EditSupplier);
+        await ((EditSupplierViewModel)CurrentView).Init(supplierId);
+    }
+
+    [RelayCommand]
+    private async Task GoToEditSupply(int supplyId)
+    {
+        CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.EditSupply);
+        await ((EditSupplyViewModel)CurrentView).Init(supplyId);
+    }
 }

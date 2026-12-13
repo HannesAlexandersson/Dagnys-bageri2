@@ -17,7 +17,7 @@ public partial class SupplyViewModel : ViewModelBase
     private readonly IGenericRepository<Supply>? _supplyRepo;
     private readonly MainWindowViewModel? _mainWindowViewModel;
 
-    private string _supplyId = string.Empty;
+    private int _supplyId;
 
     [ObservableProperty]
     public partial bool ShowDialog { get; set; }
@@ -26,6 +26,9 @@ public partial class SupplyViewModel : ViewModelBase
 
     [ObservableProperty]
     public partial ObservableCollection<SupplyListDto> Supplies { get; set; } = [];
+
+    [ObservableProperty]
+    public partial string PopUpMessage { get; set; } = string.Empty;
 
 
     public SupplyViewModel()
@@ -49,12 +52,13 @@ public partial class SupplyViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private async Task Delete(string id)
+    private async Task Delete(int id)
     {
         try
         {
             _supplyId = id;
             _mainWindowViewModel!.IsBusy = true;
+            PopUpMessage = "Är du säker på att du vill ta bort råvaran?";
             ShowDialog = true;
         }
         catch (Exception ex)
@@ -67,29 +71,54 @@ public partial class SupplyViewModel : ViewModelBase
     private async Task Confirm()
     {
         ShowDialog = false;
-        _mainWindowViewModel!.IsBusy = false;
+        try
+        {
+            _mainWindowViewModel!.IsBusy = true;
+
+            var entities = await _supplyRepo!.ListAsync(
+             new SupplySpecification(null, null));
+
+            Supplies = new ObservableCollection<SupplyListDto>(
+                entities.Select(c => c.MapTo()).ToList()
+                );
+
+            var supply = entities.FirstOrDefault(c => c.Id == _supplyId);
+
+            if (supply is not null)
+            {
+
+                _supplyRepo.Delete(supply);
+                await _supplyRepo!.SaveAllAsync();
+
+                await LoadSupplies();
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.ToString());
+        }
+        finally
+        {
+            _mainWindowViewModel!.IsBusy = false;
+            PopUpMessage = string.Empty;
+        }
+
     }
 
     [RelayCommand]
     private void Cancel()
     {
-        Console.WriteLine("Avbryter...");
         ShowDialog = false;
         _mainWindowViewModel!.IsBusy = false;
+        PopUpMessage = string.Empty;
     }
 
     [RelayCommand]
-    private async Task Edit(int id)
+    private async Task Edit()
     {
-        var product = await _supplyRepo!.FindByIdAsync(id);
-        if (product is not null)
-        {
-            Console.WriteLine(product.Name);
-        }
-        else
-        {
-            Console.WriteLine("Hittade inget!!!");
-        }
+        ShowDialog = true;
+        _mainWindowViewModel!.IsBusy = true;
+        PopUpMessage = "Edit funktionalitteten är inte implementerad ännu!";
     }
 
     private async void Init()

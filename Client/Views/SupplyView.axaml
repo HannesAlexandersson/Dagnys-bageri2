@@ -34,9 +34,11 @@
       </Button>
     </StackPanel>
 
+
+
     <Border BorderBrush="White" BorderThickness="0 0 0 1" Padding="0 50 0 5">
-      <!-- Rubriker -->
-      <Grid ColumnDefinitions="100,150,*,200,75,75">
+
+      <Grid ColumnDefinitions="175,350,*,150,75,75">
         <Label Grid.Column="0" Content="Artikelnr" />
         <Label Grid.Column="1" Content="Leverantör"/>
         <Label Grid.Column="2" Content="Råvara" />
@@ -45,32 +47,34 @@
         <Label Grid.Column="5" HorizontalAlignment="Center" />
       </Grid>
     </Border>
+
     <ScrollViewer Height="400">
       <ItemsControl ItemsSource="{Binding Supplies}" Margin="0 10 0 0">
         <ItemsControl.ItemTemplate>
           <DataTemplate>
-            <Grid ColumnDefinitions="100,150,*,200,75,75">
+            <Grid ColumnDefinitions="175,350,*,150,75,75">
               <Label Grid.Column="0" Content="{Binding ArticleNumber}" />
               <Label Grid.Column="1" Content="{Binding Supplier}" />
               <Label Grid.Column="2" Content="{Binding Name}" />
               <Label Grid.Column="3" Content="{Binding PricePerKg}" HorizontalAlignment="Right" />
-              <Button Grid.Column="4" Classes="icon-edit" Command="{Binding $parent[UserControl].DataContext.EditCommand}" CommandParameter="{Binding Id}" HorizontalAlignment="Center" />
-              <Button Grid.Column="5" Classes="icon-delete" HorizontalAlignment="Center" />
+              <Button Grid.Column="4" Classes="safe" FontFamily="{DynamicResource IconFont}" Content="&#xE3AE;" Command="{Binding $parent[UserControl].DataContext.EditCommand}" HorizontalAlignment="Center" />
+              <Button Grid.Column="5" Classes="danger" FontFamily="{DynamicResource IconFont}" Content="&#xE4F6;" HorizontalAlignment="Center" />
             </Grid>
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>
     </ScrollViewer>
 
+
     <Popup IsOpen="{Binding ShowDialog}" Placement="Center">
       <Border Padding="30" Background="{DynamicResource WarningPopUpGradient}" BorderBrush="White" BorderThickness="2" CornerRadius="30">
         <StackPanel Spacing="20">
           <StackPanel Spacing="20">
-            <TextBlock Padding="20" Text="Är du säker på att du vill ta bort produkten?" Foreground="White" FontSize="30" />
+            <TextBlock Padding="20" Text="{Binding PopUpMessage}" Foreground="White" FontSize="30" />
           </StackPanel>
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20">
-            <Button Classes="warning" Command="{Binding ConfirmCommand}">Ja</Button>
-            <Button Classes="warning" Command="{Binding CancelCommand}">Nej</Button>
+            <Button Classes="warning" Command="{Binding ConfirmCommand}">OK</Button>
+            <Button Classes="warning" Command="{Binding CancelCommand}">Avbryt</Button>
           </StackPanel>
         </StackPanel>
       </Border>

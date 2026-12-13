@@ -44,22 +44,22 @@ public class SupplierConfiguration : IEntityTypeConfiguration<Supplier>
             .HasColumnName("address_id")
             .IsRequired();
 
-        // One-to-one: Supplier -> Address
+        // one-to-one Supplier have only one Address in this application since Dagny never ever ships or visits
         builder.HasOne(s => s.Address)
             .WithOne(a => a.Supplier)
             .HasForeignKey<Supplier>(s => s.AddressId)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.SetNull);
 
         // Many-to-one: Supplier -> ContactPerson
         builder.HasOne(s => s.ContactPerson)
             .WithMany(cp => cp.Suppliers)
             .HasForeignKey(s => s.ContactPersonId)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.SetNull);
 
-        // One-to-many: Supplier -> Supplies
+
         builder.HasMany(s => s.Supplies)
             .WithOne(supply => supply.Supplier)
             .HasForeignKey(supply => supply.SupplierId)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.SetNull);
     }
 }

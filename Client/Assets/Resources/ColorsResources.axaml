@@ -12,6 +12,8 @@
   <Color x:Key="BtnBgClr" >#4F2472</Color>
   <Color x:Key="BorderColor" >#FF00FF</Color>
   <Color x:Key="DangerColor">#940202</Color>
+  <Color x:Key="DangerHoverColor">#F30505</Color>
   <Color x:Key="WarningColor">#F45906</Color>
   <Color x:Key="ConfirmColor">#04C004</Color>
+  <Color x:Key="ConfirmHoverColor">#03FF03</Color>
 </ResourceDictionary>

@@ -14,28 +14,21 @@ public class PostalCodeConfiguration : IEntityTypeConfiguration<PostalCode>
             .HasColumnName("id");
 
         builder.Property(p => p.Code)
-       .HasColumnName("postalcode")
-       .HasMaxLength(5)
-       .IsRequired()
-        .IsUnicode(false);
+            .HasColumnName("postalcode")
+            .HasMaxLength(5)
+            .IsRequired()
+            .IsUnicode(false);
 
-        builder.Property(c => c.CityId).HasColumnName("city_id");
         builder.Property(p => p.CityId)
-    .HasColumnName("city_id")
-    .IsRequired();
+            .HasColumnName("city_id")
+            .IsRequired();
 
-        builder.HasIndex(c => c.Code).IsUnique();
+        builder.HasIndex(p => p.Code).IsUnique();
 
-        builder
-          .HasMany(c => c.Addresses)
-          .WithOne(a => a.PostalCode)
-          .HasForeignKey(f => f.PostalCodeId)
-          .IsRequired()
-          .OnDelete(DeleteBehavior.Restrict);
-
-        builder.HasOne(p => p.City)
-  .WithMany(c => c.PostalCodes)
-  .HasForeignKey(p => p.CityId)
-  .OnDelete(DeleteBehavior.Restrict);
+        builder.HasMany(p => p.Addresses)
+            .WithOne(a => a.PostalCode)
+            .HasForeignKey(a => a.PostalCodeId)
+            .IsRequired()
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

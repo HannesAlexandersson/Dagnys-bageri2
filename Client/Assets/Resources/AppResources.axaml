@@ -14,6 +14,8 @@
   <SolidColorBrush x:Key="Danger" Color="{DynamicResource DangerColor}" />
   <SolidColorBrush x:Key="Confirm" Color="{DynamicResource ConfirmColor}" />
   <SolidColorBrush x:Key="Warning" Color="{DynamicResource WarningColor}" />
+  <SolidColorBrush x:Key="HoverDanger" Color="{DynamicResource DangerHoverColor}" />
+  <SolidColorBrush x:Key="HoverConfirm" Color="{DynamicResource ConfirmHoverColor}" />
 
   <LinearGradientBrush x:Key="PrimaryBackgroundGradient" StartPoint="0% 0%" EndPoint="100% 0%" >
     <GradientStop Offset="0" Color="{DynamicResource PrimaryBackgroundColor}" />

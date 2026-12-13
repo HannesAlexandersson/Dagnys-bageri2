@@ -1,26 +1,34 @@
+
 using Core.Entities;
 
 namespace Core.Specifications;
 
 public class SupplySpecification : BaseSpecification<Supply>
 {
-    public SupplySpecification(string? SearchValue, string? sort) : base(c =>
-    string.IsNullOrWhiteSpace(SearchValue) || c.Name.ToLower().Contains(SearchValue.ToLower())
-    )
+    public SupplySpecification(string? searchValue, string? sort)
+        : base(s =>
+            string.IsNullOrWhiteSpace(searchValue) ||
+            s.ArticleNumber.ToLower().Contains(searchValue.ToLower()) ||
+            s.Name.ToLower().Contains(searchValue.ToLower()) ||
+            (s.Supplier != null &&
+             s.Supplier.Name.ToLower().Contains(searchValue.ToLower())) ||
+            s.PricePerKg.ToString().Contains(searchValue))
     {
         switch (sort)
         {
             case "priceAsc":
-                AddOrderByAscending(c => c.PricePerKg);
+                AddOrderByAscending(s => s.PricePerKg);
                 break;
+
             case "priceDesc":
-                AddOrderByDescending(c => c.PricePerKg);
+                AddOrderByDescending(s => s.PricePerKg);
                 break;
+
             default:
-                AddOrderByAscending(c => c.Name);
+                AddOrderByAscending(s => s.Name);
                 break;
         }
 
-        AddInclude(c => c.Supplier!);
+        AddInclude(s => s.Supplier!);
     }
 }

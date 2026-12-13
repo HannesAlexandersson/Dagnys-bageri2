@@ -19,6 +19,11 @@ public class CityConfiguration : IEntityTypeConfiguration<City>
         .IsUnicode(false)
        .IsRequired();
 
+        builder.HasMany(c => c.PostalCodes)
+     .WithOne(p => p.City)
+     .HasForeignKey(p => p.CityId)
+     .OnDelete(DeleteBehavior.Restrict);
+
         builder.HasIndex(c => c.Name).IsUnique();
 
 
