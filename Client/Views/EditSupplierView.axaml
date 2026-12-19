@@ -10,179 +10,178 @@
              x:Class="Client.Views.EditSupplierView"
              x:DataType="vm:EditSupplierViewModel">
 
-  <Design.DataContext>
-    <vm:EditSupplierViewModel />
-  </Design.DataContext>
+       <Design.DataContext>
+              <vm:EditSupplierViewModel />
+       </Design.DataContext>
 
-  <Grid RowDefinitions="Auto,*">
+       <Grid RowDefinitions="Auto,*">
 
 
-    <TextBlock Grid.Row="0"
-               Classes="pageTitle"
-               Text="{Binding PageTitle}"
-               Margin="0 15 0 0" />
+              <TextBlock Grid.Row="0"
+                         Classes="pageTitle"
+                         Text="{Binding PageTitle}"
+                         Margin="0 15 0 0" />
 
-    <ScrollViewer Grid.Row="1"
-                  VerticalScrollBarVisibility="Auto"
-                  HorizontalScrollBarVisibility="Auto">
+              <ScrollViewer Grid.Row="1"
+                            VerticalScrollBarVisibility="Auto"
+                            HorizontalScrollBarVisibility="Auto">
 
-      <StackPanel>
+                     <StackPanel>
 
-        <Border HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Padding="10 30">
+                            <Border HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Padding="10 30">
 
-          <StackPanel>
+                                   <StackPanel>
 
-            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
-                  ColumnDefinitions="200,300"
-                  RowSpacing="15"
-                  ColumnSpacing="10">
+                                          <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                                                ColumnDefinitions="200,300"
+                                                RowSpacing="15"
+                                                ColumnSpacing="10">
 
-              <Label Grid.Row="0"
-                     Grid.Column="0"
-                     Classes="form"
-                     HorizontalAlignment="Right"
-                     Content="Företagsnamn" />
+                                                 <Label Grid.Row="0"
+                                                        Grid.Column="0"
+                                                        Classes="form"
+                                                        HorizontalAlignment="Right"
+                                                        Content="Företagsnamn" />
 
-              <TextBox Grid.Row="0"
-                       Grid.Column="1"
-                       Classes="form"
-                       Text="{Binding Supplier.Name}" />
+                                                 <TextBox Grid.Row="0"
+                                                          Grid.Column="1"
+                                                          Classes="form"
+                                                          Text="{Binding Supplier.Name}" />
 
-              <Label Grid.Row="1"
-                     Grid.Column="0"
-                     Classes="form"
-                     HorizontalAlignment="Right"
-                     Content="Kontaktperson" />
+                                                 <Label Grid.Row="1"
+                                                        Grid.Column="0"
+                                                        Classes="form"
+                                                        HorizontalAlignment="Right"
+                                                        Content="Kontaktperson" />
 
-              <TextBox Grid.Row="1"
-                       Grid.Column="1"
-                       Classes="form"
-                       Text="{Binding Supplier.ContactPerson}" />
+                                                 <TextBox Grid.Row="1"
+                                                          Grid.Column="1"
+                                                          Classes="form"
+                                                          Text="{Binding Supplier.ContactPerson}" />
 
-              <Label Grid.Row="2"
-                     Grid.Column="0"
-                     Classes="form"
-                     HorizontalAlignment="Right"
-                     Content="E-post" />
+                                                 <Label Grid.Row="2"
+                                                        Grid.Column="0"
+                                                        Classes="form"
+                                                        HorizontalAlignment="Right"
+                                                        Content="E-post" />
 
-              <TextBox Grid.Row="2"
-                       Grid.Column="1"
-                       Classes="form"
-                       Text="{Binding Supplier.Email}" />
+                                                 <TextBox Grid.Row="2"
+                                                          Grid.Column="1"
+                                                          Classes="form"
+                                                          Text="{Binding Supplier.Email}" />
 
-              <Label Grid.Row="3"
-                     Grid.Column="0"
-                     Classes="form"
-                     HorizontalAlignment="Right"
-                     Content="Telefon" />
+                                                 <Label Grid.Row="3"
+                                                        Grid.Column="0"
+                                                        Classes="form"
+                                                        HorizontalAlignment="Right"
+                                                        Content="Telefon" />
 
-              <TextBox Grid.Row="3"
-                       Grid.Column="1"
-                       Classes="form"
-                       Text="{Binding Supplier.Phone}" />
+                                                 <TextBox Grid.Row="3"
+                                                          Grid.Column="1"
+                                                          Classes="form"
+                                                          Text="{Binding Supplier.Phone}" />
 
-              <Label Grid.Row="4"
-                     Grid.Column="0"
-                     Classes="form"
-                     HorizontalAlignment="Right"
-                     Content="Gatuadress" />
+                                                 <Label Grid.Row="4"
+                                                        Grid.Column="0"
+                                                        Classes="form"
+                                                        HorizontalAlignment="Right"
+                                                        Content="Gatuadress" />
 
-              <TextBox Grid.Row="4"
-                       Grid.Column="1"
-                       Classes="form"
-                       Text="{Binding Supplier.Address}" />
+                                                 <TextBox Grid.Row="4"
+                                                          Grid.Column="1"
+                                                          Classes="form"
+                                                          Text="{Binding Supplier.Address}" />
 
-              <Label Grid.Row="5"
-                     Grid.Column="0"
-                     Classes="form"
-                     HorizontalAlignment="Right"
-                     Content="Postnummer" />
+                                                 <Label Grid.Row="5"
+                                                        Grid.Column="0"
+                                                        Classes="form"
+                                                        HorizontalAlignment="Right"
+                                                        Content="Postnummer" />
 
-              <TextBox Grid.Row="5"
-                       Grid.Column="1"
-                       Classes="form"
-                       Text="{Binding Supplier.PostalCode}" />
+                                                 <TextBox Grid.Row="5"
+                                                          Grid.Column="1"
+                                                          Classes="form"
+                                                          Text="{Binding Supplier.PostalCode}" />
 
-              <Label Grid.Row="6"
-                     Grid.Column="0"
-                     Classes="form"
-                     HorizontalAlignment="Right"
-                     Content="Ort" />
+                                                 <Label Grid.Row="6"
+                                                        Grid.Column="0"
+                                                        Classes="form"
+                                                        HorizontalAlignment="Right"
+                                                        Content="Ort" />
 
-              <TextBox Grid.Row="6"
-                       Grid.Column="1"
-                       Classes="form"
-                       Text="{Binding Supplier.City}" />
+                                                 <TextBox Grid.Row="6"
+                                                          Grid.Column="1"
+                                                          Classes="form"
+                                                          Text="{Binding Supplier.City}" />
 
-            </Grid>
+                                          </Grid>
 
-            <StackPanel Orientation="Horizontal"
-                        Spacing="20"
-                        HorizontalAlignment="Center"
-                        Margin="0 30 0 0">
+                                          <StackPanel Orientation="Horizontal"
+                                                      Spacing="20"
+                                                      HorizontalAlignment="Center"
+                                                      Margin="0 30 0 0">
 
-              <Button Classes="form"
-                      Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToSuppliersCommand}">
-                <Label Content="Tillbaka"
-                       VerticalAlignment="Center" />
-              </Button>
+                                                 <Button Classes="form"
+                                                         Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToSuppliersCommand}">
+                                                        <Label Content="Tillbaka"
+                                                               VerticalAlignment="Center" />
+                                                 </Button>
 
-              <Button Classes="form"
-                      Command="{Binding SaveCommand}">
-                <Label Content="Spara"
-                       VerticalAlignment="Center" />
-              </Button>
+                                                 <Button Classes="form"
+                                                         Command="{Binding SaveCommand}">
+                                                        <Label Content="Spara"
+                                                               VerticalAlignment="Center" />
+                                                 </Button>
 
-            </StackPanel>
+                                          </StackPanel>
 
-          </StackPanel>
-        </Border>
-      </StackPanel>
-    </ScrollViewer>
+                                   </StackPanel>
+                            </Border>
+                     </StackPanel>
+              </ScrollViewer>
 
-    <ProgressBar Grid.Row="0"
-                 IsIndeterminate="True"
-                 Height="4"
-                 VerticalAlignment="Top"
-                 IsVisible="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).IsBusy}" />
+              <ProgressBar Grid.Row="0"
+                           IsIndeterminate="True"
+                           Height="4"
+                           VerticalAlignment="Top"
+                           IsVisible="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).IsBusy}" />
 
-    <Popup IsOpen="{Binding ShowDialog}"
-           Placement="Center">
+              <Popup IsOpen="{Binding ShowDialog}"
+                     Placement="Center">
 
-      <Border Padding="30"
-              Background="{DynamicResource WarningPopUpGradient}"
-              BorderBrush="{DynamicResource White-100}"
-              BorderThickness="2"
-              CornerRadius="30">
+                     <Border Padding="30"
+                             Background="{DynamicResource WarningPopUpGradient}"
+                             BorderBrush="{DynamicResource White-100}"
+                             BorderThickness="2"
+                             CornerRadius="30">
 
-        <StackPanel Spacing="20">
+                            <StackPanel Spacing="20">
 
-          <TextBlock Padding="20"
-                     Text="Vill du spara ändringarna?"
-                     Foreground="{DynamicResource danger}"
-                     FontSize="24"
-                     TextWrapping="Wrap" />
+                                   <TextBlock Text="{Binding PopUpMessage}"
+                                              Foreground="{DynamicResource danger}"
+                                              FontSize="24"
+                                              TextWrapping="Wrap" />
 
-          <StackPanel Orientation="Horizontal"
-                      Spacing="20"
-                      HorizontalAlignment="Center">
+                                   <StackPanel Orientation="Horizontal"
+                                               Spacing="20"
+                                               HorizontalAlignment="Center">
 
-            <Button Classes="Warning"
-                    Content="Avbryt"
-                    Command="{Binding CancelCommand}" />
+                                          <Button Classes="Warning"
+                                                  Content="Avbryt"
+                                                  Command="{Binding CancelCommand}" />
 
-            <Button Classes="Warning"
-                    Content="Spara"
-                    Command="{Binding ConfirmCommand}" />
+                                          <Button Classes="Warning"
+                                                  Content="Spara"
+                                                  Command="{Binding ConfirmCommand}" />
 
-          </StackPanel>
+                                   </StackPanel>
 
-        </StackPanel>
-      </Border>
-    </Popup>
+                            </StackPanel>
+                     </Border>
+              </Popup>
 
-  </Grid>
+       </Grid>
 
 </UserControl>

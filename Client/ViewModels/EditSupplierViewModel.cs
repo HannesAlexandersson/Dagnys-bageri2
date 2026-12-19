@@ -48,6 +48,7 @@ public partial class EditSupplierViewModel : ViewModelBase
     [RelayCommand]
     private void Save()
     {
+        PopUpMessage = "Vill du spara ändringarna?";
         ShowDialog = true;
     }
 
@@ -60,7 +61,6 @@ public partial class EditSupplierViewModel : ViewModelBase
     [RelayCommand]
     private async Task Confirm()
     {
-        ShowDialog = false;
         await SaveChanges();
     }
 
@@ -109,13 +109,61 @@ public partial class EditSupplierViewModel : ViewModelBase
             _mainWindowViewModel!.IsBusy = true;
 
             var suppliers = await _supplierRepo!.ListAsync(
-      new SupplierSpecification(id: _supplierId));
+                new SupplierSpecification(id: _supplierId));
 
             var supplier = suppliers.FirstOrDefault();
 
             if (supplier is null)
                 return;
 
+            // use the psotalcode repo to access the postalcodes table
+            var postalCodeValue = Supplier.PostalCode.Trim();
+            var cityName = Supplier.City.Trim();
+
+            //fetch all existing postal codes and cities
+            var postalCodes = await _postalCodeRepo!.ListAllAsync();
+            var cities = await _cityRepo!.ListAllAsync();
+
+            //fint the one that match
+            var pCode = postalCodes.FirstOrDefault(p =>
+                p.Code == postalCodeValue);
+
+            // same for the citys
+            var city = cities.FirstOrDefault(c =>
+                c.Name.Equals(cityName, StringComparison.OrdinalIgnoreCase));
+
+            // if the postal code already exists in the db, we need to check its city
+            if (pCode is not null)
+            {
+                if (city is null || pCode.CityId != city.Id)
+                {
+                    PopUpMessage = $"Postnumret {postalCodeValue} tillhör inte orten {cityName}. Var god se över så att du anger ett korrekt postnummer till orten!";
+                    return;
+                }
+            }
+            else
+            {
+                //create a city if it doesn't exist
+                if (city is null)
+                {
+                    city = new City
+                    {
+                        Name = cityName
+                    };
+
+                    _cityRepo.Add(city);
+                }
+
+                //make a new 
+                pCode = new PostalCode
+                {
+                    Code = postalCodeValue,
+                    City = city
+                };
+
+                _postalCodeRepo.Add(pCode);
+            }
+            //ONLY if the postalcodes adn city update worked we go on and modify the rest of the data
             // update thesupplier information
             supplier.Name = Supplier.Name;
             supplier.Phone = Supplier.Phone;
@@ -142,58 +190,12 @@ public partial class EditSupplierViewModel : ViewModelBase
 
             // update the suppliers existing address
             supplier.Address.AddressLine = Supplier.Address;
-            // use the psotalcode repo to access the postalcodes table
-            var postalCodeValue = Supplier.PostalCode.Trim();
-            var cityName = Supplier.City.Trim();
-
-            //fetch all existing postal codes and cities
-            var postalCodes = await _postalCodeRepo!.ListAllAsync();
-            var cities = await _cityRepo!.ListAllAsync();
-
-            //fint the one that match
-            var pCode = postalCodes.FirstOrDefault(p =>
-                p.Code == postalCodeValue);
-
-            // same for the citys
-            var city = cities.FirstOrDefault(c =>
-                c.Name.Equals(cityName, StringComparison.OrdinalIgnoreCase));
-
-            // if the postal code already exists in the db, we need to check its city
-            if (pCode is not null)
-            {
-                if (city is null || pCode.CityId != city.Id)
-                {
-                    PopUpMessage = $"Postnumret {postalCodeValue} tillhör inte orten {cityName}.";
-                    return;
-                }
-            }
-            else
-            {
-                //create a city if it doesn't exist
-                if (city is null)
-                {
-                    city = new City
-                    {
-                        Name = cityName
-                    };
-
-                    _cityRepo.Add(city);
-                }
-
-                //make a new 
-                pCode = new PostalCode
-                {
-                    Code = postalCodeValue,
-                    City = city
-                };
-
-                _postalCodeRepo.Add(pCode);
-            }
-
-            // sav it all
+            // update the postalcode
             supplier.Address.PostalCode = pCode;
+            // sav it all
             await _supplierRepo.SaveAllAsync();
 
+            ShowDialog = false;
             _mainWindowViewModel.GoToSuppliersCommand.Execute(null);
         }
         catch (Exception ex)
