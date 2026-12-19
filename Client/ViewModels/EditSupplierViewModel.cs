@@ -143,34 +143,55 @@ public partial class EditSupplierViewModel : ViewModelBase
             // update the suppliers existing address
             supplier.Address.AddressLine = Supplier.Address;
             // use the psotalcode repo to access the postalcodes table
+            var postalCodeValue = Supplier.PostalCode.Trim();
+            var cityName = Supplier.City.Trim();
+
+            //fetch all existing postal codes and cities
             var postalCodes = await _postalCodeRepo!.ListAllAsync();
-            // we need to know if the psotal code already exists in the table already or not
-            var pCode = postalCodes.FirstOrDefault(p => p.Code == Supplier.PostalCode);
-            if (pCode is null) // if it doesnt we create an new insert
+            var cities = await _cityRepo!.ListAllAsync();
+
+            //fint the one that match
+            var pCode = postalCodes.FirstOrDefault(p =>
+                p.Code == postalCodeValue);
+
+            // same for the citys
+            var city = cities.FirstOrDefault(c =>
+                c.Name.Equals(cityName, StringComparison.OrdinalIgnoreCase));
+
+            // if the postal code already exists in the db, we need to check its city
+            if (pCode is not null)
             {
+                if (city is null || pCode.CityId != city.Id)
+                {
+                    PopUpMessage = $"Postnumret {postalCodeValue} tillhör inte orten {cityName}.";
+                    return;
+                }
+            }
+            else
+            {
+                //create a city if it doesn't exist
+                if (city is null)
+                {
+                    city = new City
+                    {
+                        Name = cityName
+                    };
+
+                    _cityRepo.Add(city);
+                }
+
+                //make a new 
                 pCode = new PostalCode
                 {
-                    Code = Supplier.PostalCode
+                    Code = postalCodeValue,
+                    City = city
                 };
 
                 _postalCodeRepo.Add(pCode);
             }
-            var cities = await _cityRepo!.ListAllAsync(); // same reasoning with the cities
 
-            var city = cities.FirstOrDefault(c =>
-                c.Name.ToLower() == Supplier.City.Trim().ToLower());
-
-            if (city is null)
-            {// create a new if it doesnt already exists in the table
-                city = new City
-                {
-                    Name = Supplier.City.Trim()
-                };
-
-                _cityRepo.Add(city);
-            }
+            // sav it all
             supplier.Address.PostalCode = pCode;
-            supplier.Address.PostalCode.City = city;
             await _supplierRepo.SaveAllAsync();
 
             _mainWindowViewModel.GoToSuppliersCommand.Execute(null);

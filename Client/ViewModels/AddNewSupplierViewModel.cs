@@ -126,30 +126,54 @@ public partial class AddNewSupplierViewModel : ViewModelBase
                 ShowDialog = false;
                 return;
             }
-            // check if city exists, else create it!
-            var cities = await _cityRepo!.ListAllAsync();
-            var city = cities.FirstOrDefault(c =>
-                c.Name.ToLower().Equals(Address.City.ToLower().Trim(), StringComparison.OrdinalIgnoreCase));
+            // check if city and postalcode exists, else create it!
+            var cityName = Address.City.Trim();
+            var postalCodeValue = Address.PostalCode.Trim();
 
-            if (city is null)
-            {
-                city = new City
-                {
-                    Name = Address.City.Trim()
-                };
-                _cityRepo.Add(city);
-            }
-            // check if postalcode exists and if not create a row with the new
+            // load existing cities and postal codes
+            var cities = await _cityRepo!.ListAllAsync();
             var postalCodes = await _postalCodeRepo!.ListAllAsync();
+
+            // find the requested city
+            var city = cities.FirstOrDefault(c =>
+                c.Name.Equals(cityName, StringComparison.OrdinalIgnoreCase));
+
+            // find the requested postal code
             var postalCode = postalCodes.FirstOrDefault(p =>
-                p.Code == Address.PostalCode.Trim());
-            if (postalCode is null)
+                p.Code == postalCodeValue);
+
+            // if the postal code exists, verify its city
+            if (postalCode is not null)
             {
+                if (city is null || postalCode.CityId != city.Id)
+                {
+                    ValidationMessage =
+                        $"Postnumret {postalCodeValue} tillhör inte orten {cityName}.";
+
+                    ShowDialog = false;
+                    return;
+                }
+            }
+            else
+            {
+                // create the city if it doesn't exist
+                if (city is null)
+                {
+                    city = new City
+                    {
+                        Name = cityName
+                    };
+
+                    _cityRepo.Add(city);
+                }
+
+                //create the postal code
                 postalCode = new PostalCode
                 {
-                    Code = Address.PostalCode.Trim(),
+                    Code = postalCodeValue,
                     City = city
                 };
+
                 _postalCodeRepo.Add(postalCode);
             }
 

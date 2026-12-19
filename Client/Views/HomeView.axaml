@@ -2,9 +2,21 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="Client.Views.HomeView">
-  <StackPanel>
-    <TextBlock Classes="pageTitle" Text="Dagnys Bageri ADMIN"/>
-  </StackPanel>
+             x:Class="Client.Views.HomeView"
+             x:DataType="vm:HomeViewModel">
+
+  <Design.DataContext>
+    <vm:HomeViewModel />
+  </Design.DataContext>
+
+  <Grid RowDefinitions="Auto,*">
+    <TextBlock Grid.Row="0" Classes="pageTitle" TextDecorations="Underline" Text="{Binding PageTitle}"/>
+    <Grid  Grid.Row="1" RowDefinitions="Auto,Auto,*" ColumnDefinitions="*" HorizontalAlignment="Center" >
+      <TextBlock Grid.Row="0" Classes="homeViewTitle" Text="{Binding WelcomeHeader}" Margin="20" />
+      <TextBlock Grid.Row="1" Classes="paragraphs" Text="{Binding WelcomeMsg1}"/>
+      <TextBlock Grid.Row="2" Classes="paragraphs" Text="{Binding WelcomeMsg2}"/>
+    </Grid>
+  </Grid>
 </UserControl>

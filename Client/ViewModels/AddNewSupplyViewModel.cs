@@ -14,7 +14,7 @@ namespace Client.ViewModels;
 public partial class AddNewSupplyViewModel : ViewModelBase
 {
     private readonly IGenericRepository<Supply>? _supplyRepo;
-    private readonly IGenericRepository<Supplier> _supplierRepo;
+    private readonly IGenericRepository<Supplier>? _supplierRepo;
     private readonly MainWindowViewModel? _mainWindowViewModel;
 
     [ObservableProperty]
@@ -92,6 +92,9 @@ public partial class AddNewSupplyViewModel : ViewModelBase
             await _supplyRepo.SaveAllAsync();
 
             Supply = new SupplyCreateDto();
+
+            ValidationMessage = string.Empty;
+            _mainWindowViewModel!.GoToSuppliesCommand.Execute(null); // return to supplies view
         }
         catch (Exception ex)
         {
@@ -100,11 +103,10 @@ public partial class AddNewSupplyViewModel : ViewModelBase
         }
         finally
         {
-            // turn off the loading indicator wether or not the operation was succesful
-            ValidationMessage = string.Empty;
+            // turn off the loading indicator wether or not the operation was succesful           
             ShowDialog = false;
             _mainWindowViewModel!.IsBusy = false;
-            _mainWindowViewModel!.GoToSuppliesCommand.Execute(null); // return to supplies view
+
         }
     }
 

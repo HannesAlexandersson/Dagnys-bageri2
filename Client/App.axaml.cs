@@ -46,17 +46,7 @@ public partial class App : Application
         var vm = serviceProvider.GetRequiredService<MainWindowViewModel>();
         // get dbcontext with dependency injection
         var context = serviceProvider.GetRequiredService<DagnysDbContext>();
-        //test connection to db TODO: remove when reachin production
-        try
-        {
-            var canConnect = context.Database.CanConnect();
 
-            Console.WriteLine($"Database connection: {canConnect}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Database connection failed: {ex.Message}");
-        }
 
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)

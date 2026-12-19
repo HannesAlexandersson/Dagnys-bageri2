@@ -3,7 +3,7 @@
   <Design.PreviewWith>
     <Border Padding="20">
       <!-- Add Controls for Previewer Here -->
-      <TextBlock Classes="pageTitle" Text="Title Test" />
+      <TextBlock Classes="homeViewTitle" Text="Title Test" />
     </Border>
   </Design.PreviewWith>
 
@@ -21,6 +21,14 @@
     <Setter Property="FontSize" Value="25" />
     <Setter Property="TextAlignment" Value="Center" />
     <Setter Property="LineSpacing" Value="10" />
+    <Setter Property="FontFamily" Value="HeaderFont" />
+  </Style>
+  <Style Selector="TextBlock.paragraphs">
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="TextAlignment" Value="Center" />
+    <Setter Property="LineSpacing" Value="10" />
+    <Setter Property="FontFamily" Value="TextFont" />
+
   </Style>
 
   <Style Selector="TextBlock.dropdown" >
