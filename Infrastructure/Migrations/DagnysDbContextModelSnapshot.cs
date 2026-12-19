@@ -277,7 +277,8 @@ namespace Infrastructure.Migrations
                     b.HasIndex("AddressId")
                         .IsUnique();
 
-                    b.HasIndex("ContactPersonId");
+                    b.HasIndex("ContactPersonId")
+                        .IsUnique();
 
                     b.HasIndex("Email")
                         .IsUnique();
@@ -316,7 +317,7 @@ namespace Infrastructure.Migrations
                         .HasColumnType("numeric")
                         .HasColumnName("price_per_kg");
 
-                    b.Property<int>("SupplierId")
+                    b.Property<int?>("SupplierId")
                         .HasColumnType("integer")
                         .HasColumnName("supplier_id");
 
@@ -399,8 +400,8 @@ namespace Infrastructure.Migrations
                         .IsRequired();
 
                     b.HasOne("Core.Entities.ContactPerson", "ContactPerson")
-                        .WithMany("Suppliers")
-                        .HasForeignKey("ContactPersonId")
+                        .WithOne("Supplier")
+                        .HasForeignKey("Core.Entities.Supplier", "ContactPersonId")
                         .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Address");
@@ -413,8 +414,7 @@ namespace Infrastructure.Migrations
                     b.HasOne("Core.Entities.Supplier", "Supplier")
                         .WithMany("Supplies")
                         .HasForeignKey("SupplierId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Supplier");
                 });
@@ -437,7 +437,7 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Core.Entities.ContactPerson", b =>
                 {
-                    b.Navigation("Suppliers");
+                    b.Navigation("Supplier");
                 });
 
             modelBuilder.Entity("Core.Entities.Order", b =>

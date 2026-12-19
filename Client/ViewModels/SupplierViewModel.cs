@@ -18,7 +18,7 @@ public partial class SupplierViewModel : ViewModelBase
 {
     private readonly IGenericRepository<Supplier>? _repo;
     private readonly MainWindowViewModel? _mainWindowViewModel;
-    private string _supplierId = string.Empty;
+    private int _supplierId;
 
     [ObservableProperty]
     public partial bool ShowDialog { get; set; }
@@ -49,7 +49,7 @@ public partial class SupplierViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private async Task Delete(string id)
+    private async Task Delete(int id)
     {
         try
         {
@@ -68,15 +68,50 @@ public partial class SupplierViewModel : ViewModelBase
     private async Task Confirm()
     {
         ShowDialog = false;
-        _mainWindowViewModel!.IsBusy = false;
+        try
+        {
+            _mainWindowViewModel!.IsBusy = false;
+            // get all suppliers from the db using the methods declared in the suppleir specification
+            var entities = await _repo!.ListAsync(
+                new SupplierSpecification(null, null));
+            // set the Suppliers collection to the entitites which properties have been mapped using the DTO
+            Suppliers = new ObservableCollection<SupplierListDto>(
+                entities.Select(c => c.MapTo()).ToList()
+            );
+            // get the specefic supplier using the id
+            var supplier = entities.FirstOrDefault(c => c.Id == _supplierId);
+            // early return if we dont find a supplier with the id
+            if (supplier is null)
+            {
+                return;
+            }
+            else // else we call the delete method with the supplier object as argument
+            {
+                _repo.Delete(supplier);
+                //and save the updated collection
+                await _repo!.SaveAllAsync();
+                // and reload the collection to render a updated list
+                await LoadSuppliers();
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.ToString());
+        }
+        finally
+        {
+            _mainWindowViewModel!.IsBusy = false;
+            PopUpMessage = string.Empty;
+        }
+
     }
 
     [RelayCommand]
     private void Cancel()
-    {
-        Console.WriteLine("Avbryter...");
+    {       //cleanup states
         ShowDialog = false;
         _mainWindowViewModel!.IsBusy = false;
+        PopUpMessage = string.Empty;
     }
 
     [RelayCommand]
@@ -84,8 +119,7 @@ public partial class SupplierViewModel : ViewModelBase
     {
         ShowDialog = true;
         _mainWindowViewModel!.IsBusy = true;
-        PopUpMessage = "Edit funktionalitteten är inte implementerad ännu!";
-        _mainWindowViewModel!.GoToEditSupplierCommand.Execute(id);
+        _mainWindowViewModel!.GoToEditSupplierCommand.Execute(id); // call teh details view
     }
 
     private async void Init()

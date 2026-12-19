@@ -13,7 +13,7 @@ public static class SupplyMapping
             ArticleNumber = s.ArticleNumber,
             Name = s.Name,
             PricePerKg = s.PricePerKg,
-            Supplier = s.Supplier is null ? "Saknas" : s.Supplier.Name
+            Supplier = s.Supplier?.Name ?? "Saknas"
         };
     }
 }

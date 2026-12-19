@@ -57,8 +57,8 @@
               <Label Grid.Column="1" Content="{Binding Supplier}" />
               <Label Grid.Column="2" Content="{Binding Name}" />
               <Label Grid.Column="3" Content="{Binding PricePerKg}" HorizontalAlignment="Right" />
-              <Button Grid.Column="4" Classes="safe" FontFamily="{DynamicResource IconFont}" Content="&#xE3AE;" Command="{Binding $parent[UserControl].DataContext.EditCommand}" HorizontalAlignment="Center" />
-              <Button Grid.Column="5" Classes="danger" FontFamily="{DynamicResource IconFont}" Content="&#xE4F6;" HorizontalAlignment="Center" />
+              <Button Grid.Column="4" Classes="safe" FontFamily="{DynamicResource IconFont}" Content="&#xE3AE;" Command="{Binding $parent[UserControl].DataContext.EditCommand}" CommandParameter="{Binding Id}" />
+              <Button Grid.Column="5" Classes="danger" FontFamily="{DynamicResource IconFont}" Content="&#xE4F6;" Command="{Binding $parent[UserControl].DataContext.DeleteCommand}"  CommandParameter="{Binding Id}"  />
             </Grid>
           </DataTemplate>
         </ItemsControl.ItemTemplate>

@@ -74,22 +74,22 @@ public partial class SupplyViewModel : ViewModelBase
         try
         {
             _mainWindowViewModel!.IsBusy = true;
-
+            // get all supplies from the db using the methods declared in the suppleir specification
             var entities = await _supplyRepo!.ListAsync(
              new SupplySpecification(null, null));
-
+            // set the Supplies collection to the entitites which properties have been mapped using the DTO
             Supplies = new ObservableCollection<SupplyListDto>(
                 entities.Select(c => c.MapTo()).ToList()
                 );
-
+            // get the specefic supply using the id
             var supply = entities.FirstOrDefault(c => c.Id == _supplyId);
 
-            if (supply is not null)
+            if (supply is not null) //if we find the supply with the id
             {
 
-                _supplyRepo.Delete(supply);
-                await _supplyRepo!.SaveAllAsync();
-
+                _supplyRepo.Delete(supply); // we call the delete method with the supply object as argument
+                await _supplyRepo!.SaveAllAsync(); // then save the collection 
+                // then reload the list to render the updated list to the user
                 await LoadSupplies();
             }
         }
@@ -107,18 +107,18 @@ public partial class SupplyViewModel : ViewModelBase
 
     [RelayCommand]
     private void Cancel()
-    {
+    { //cleanup states
         ShowDialog = false;
         _mainWindowViewModel!.IsBusy = false;
         PopUpMessage = string.Empty;
     }
 
     [RelayCommand]
-    private async Task Edit()
+    private async Task Edit(int id)
     {
         ShowDialog = true;
         _mainWindowViewModel!.IsBusy = true;
-        PopUpMessage = "Edit funktionalitteten är inte implementerad ännu!";
+        _mainWindowViewModel!.GoToEditSupplyCommand.Execute(id);// call the details view
     }
 
     private async void Init()

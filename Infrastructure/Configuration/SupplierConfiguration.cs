@@ -44,22 +44,17 @@ public class SupplierConfiguration : IEntityTypeConfiguration<Supplier>
             .HasColumnName("address_id")
             .IsRequired();
 
-        // one-to-one Supplier have only one Address in this application since Dagny never ever ships or visits
+        // a Supplier have only one Address in this application since Dagny never ever ships or visits the suppliers
         builder.HasOne(s => s.Address)
             .WithOne(a => a.Supplier)
             .HasForeignKey<Supplier>(s => s.AddressId)
             .OnDelete(DeleteBehavior.SetNull);
 
-        // Many-to-one: Supplier -> ContactPerson
+        // a one to one relationship. A contectperson can only work on one company, so even of 2 contactpersons have the same name it still 2 seperate rows in the table
         builder.HasOne(s => s.ContactPerson)
-            .WithMany(cp => cp.Suppliers)
-            .HasForeignKey(s => s.ContactPersonId)
-            .OnDelete(DeleteBehavior.SetNull);
+     .WithOne(cp => cp.Supplier)
+     .HasForeignKey<Supplier>(s => s.ContactPersonId)
+     .OnDelete(DeleteBehavior.SetNull);
 
-
-        builder.HasMany(s => s.Supplies)
-            .WithOne(supply => supply.Supplier)
-            .HasForeignKey(supply => supply.SupplierId)
-            .OnDelete(DeleteBehavior.SetNull);
     }
 }

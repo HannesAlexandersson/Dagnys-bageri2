@@ -64,7 +64,7 @@
                   <Label Grid.Column="6" Content="{Binding PostalCode}" />
                   <Label Grid.Column="7" Content="{Binding City}" />
                   <Button Grid.Column="8" Classes="safe" FontFamily="{DynamicResource IconFont}" Content="&#xE3AE;" Command="{Binding $parent[UserControl].DataContext.EditCommand}" CommandParameter="{Binding Id}" />
-                  <Button Grid.Column="9" Classes="danger" FontFamily="{DynamicResource IconFont}" Content="&#xE4F6;"  CommandParameter="{Binding Id}" />
+                  <Button Grid.Column="9" Classes="danger" FontFamily="{DynamicResource IconFont}" Content="&#xE4F6;" Command="{Binding $parent[UserControl].DataContext.DeleteCommand}"  CommandParameter="{Binding Id}" />
                 </Grid>
               </DataTemplate>
             </ItemsControl.ItemTemplate>
