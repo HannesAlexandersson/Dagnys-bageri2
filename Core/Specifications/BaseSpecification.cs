@@ -8,9 +8,8 @@ public class BaseSpecification<T>(Expression<Func<T, bool>>? predicate) : ISpeci
     public BaseSpecification() : this(null) { }
     public Expression<Func<T, bool>>? Predicate => predicate;
 
-    // Sortera stigande
     public Expression<Func<T, object>>? OrderByAscending { get; private set; }
-    // Sortera fallande
+
     public Expression<Func<T, object>>? OrderByDescending { get; private set; }
 
     public List<Expression<Func<T, object>>> Includes { get; } = [];

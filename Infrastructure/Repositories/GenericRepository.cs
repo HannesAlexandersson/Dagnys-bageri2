@@ -40,8 +40,6 @@ public class GenericRepository<T>(DagnysDbContext context) : IGenericRepository<
     public void Update(T entity)
     {
         context.Set<T>().Update(entity);
-        // context.Set<T>().Attach(entity);
-        // context.Entry(entity).State = EntityState.Modified;
     }
 
     private IQueryable<T> GenerateQuery(ISpecification<T> specification)
